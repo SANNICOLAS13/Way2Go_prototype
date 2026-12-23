@@ -5,8 +5,11 @@ const swapButton = document.querySelector("#swapButton");
 const toast = document.querySelector("#toast");
 const rideCards = [...document.querySelectorAll(".ride-card")];
 const routeMap = document.querySelector("#routeMap");
+const prototypeNotice = document.querySelector("#prototypeNotice");
 
 let toastTimer;
+
+prototypeNotice.showModal();
 
 function updateRouteMap() {
   const pickup = pickupInput.value.trim();
