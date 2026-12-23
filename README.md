@@ -1,2 +1,2 @@
 # Way2Go_prototype
-a prototype of riding app inspired by the current TNVS (Transport Network Vehicle Service) available today.
+is a public transportation route assistance prototype for selected routes in Bonifacio Global City (BGC) and McKinley Hill, Taguig City. It helps commuters find transportation options, boarding points, drop-off points, transfer instructions, and verified fare information
