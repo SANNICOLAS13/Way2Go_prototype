@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8b1d2c" />
+    <title>Way2Go | Your Route, Your Way</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Way2Go home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="Untitled.jpg" alt="" />
+          </span>
+          <span>Way<span>2Go</span></span>
+        </a>
+      </header>
+
+      <section class="hero">
+        <div class="map-card">
+          <iframe
+            id="routeMap"
+            title="Interactive Google Map for the selected route"
+            src="https://www.google.com/maps?saddr=Bonifacio+Global+City%2C+Taguig&daddr=McKinley+Hill%2C+Taguig&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="hero-copy">
+          <h1>Your Route, Your Guide, Your Way to Go!</h1>
+        </div>
+
+        <form class="booking-card" id="bookingForm">
+          <label class="location-field">
+            <span class="location-dot pickup" aria-hidden="true"></span>
+            <span class="field-copy">
+              <span class="field-label">Starting point</span>
+              <select id="pickup" name="pickup" required>
+                <option value="Current location">Current location</option>
+                <option value="32nd Street">32nd Street</option>
+                <option value="26th Street">26th Street</option>
+                <option value="11th Avenue">11th Avenue</option>
+                <option value="9th Avenue">9th Avenue</option>
+                <option value="5th Avenue">5th Avenue</option>
+                <option value="McKinley Parkway">McKinley Parkway</option>
+                <option value="McKinley Road">McKinley Road</option>
+                <option value="Lawton Avenue">Lawton Avenue</option>
+                <option value="Manuel L. Quezon Street">Manuel L. Quezon Street</option>
+                <option value="Cayetano Boulevard">Cayetano Boulevard</option>
+                <option value="Levi Mariano Avenue">Levi Mariano Avenue</option>
+                <option value="General Santos Avenue">General Santos Avenue</option>
+              </select>
+            </span>
+          </label>
+
+          <button class="swap-button" id="swapButton" type="button" aria-label="Swap locations">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h11m0 0-3-3m3 3-3 3M17 17H6m0 0 3 3m-3-3 3-3" />
+            </svg>
+          </button>
+
+          <label class="location-field">
+            <span class="location-dot dropoff" aria-hidden="true"></span>
+            <span class="field-copy">
+              <span class="field-label">Destination</span>
+              <select id="dropoff" name="dropoff" required>
+                <option value="" disabled selected>Select a street or landmark</option>
+                <option value="Bonifacio High Street">Bonifacio High Street</option>
+                <option value="McKinley Hill">McKinley Hill</option>
+                <option value="Uptown Bonifacio">Uptown Bonifacio</option>
+                <option value="Venice Grand Canal Mall">Venice Grand Canal Mall</option>
+                <option value="Market! Market!">Market! Market!</option>
+                <option value="32nd Street">32nd Street</option>
+                <option value="26th Street">26th Street</option>
+                <option value="11th Avenue">11th Avenue</option>
+                <option value="9th Avenue">9th Avenue</option>
+                <option value="5th Avenue">5th Avenue</option>
+                <option value="McKinley Parkway">McKinley Parkway</option>
+                <option value="McKinley Road">McKinley Road</option>
+                <option value="Lawton Avenue">Lawton Avenue</option>
+                <option value="Manuel L. Quezon Street">Manuel L. Quezon Street</option>
+                <option value="Cayetano Boulevard">Cayetano Boulevard</option>
+                <option value="Levi Mariano Avenue">Levi Mariano Avenue</option>
+                <option value="General Santos Avenue">General Santos Avenue</option>
+              </select>
+            </span>
+          </label>
+
+          <button class="search-button" type="submit">Find a route</button>
+        </form>
+      </section>
+
+      <section class="content">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected routes</p>
+            <h2>Transportation options</h2>
+          </div>
+          <button class="see-all" type="button">See all</button>
+        </div>
+
+        <div class="ride-grid">
+          <button class="ride-card selected" type="button" data-ride="Jeepney">
+            <span class="ride-icon sedan" aria-hidden="true">
+              <img src="jeep.jfif" alt="" />
+            </span>
+            <span class="ride-info">
+              <strong>Jeepney</strong>
+              <small>Most direct route</small>
+            </span>
+            <span class="ride-price"><strong>₱15</strong><small>2 km</small></span>
+          </button>
+
+          <button class="ride-card" type="button" data-ride="Bus">
+            <span class="ride-icon xl" aria-hidden="true">
+              <img src="bgcbus.jpg" alt="" />
+            </span>
+            <span class="ride-info">
+              <strong>BGC Bus</strong>
+              <small>Verified boarding point</small>
+            </span>
+            <span class="ride-price"><strong>₱13</strong><small>5 stops</small></span>
+          </button>
+
+          <button class="ride-card" type="button" data-ride="Walking">
+            <span class="ride-icon moto" aria-hidden="true">
+              <img src="walk.png" alt="" />
+            </span>
+            <span class="ride-info">
+              <strong>Walking guide</strong>
+              <small>With transfer instructions</small>
+            </span>
+            <span class="ride-price"><strong>Free</strong><small>8 min</small></span>
+          </button>
+
+          <button class="ride-card" type="button" data-ride="Tricycle">
+            <span class="ride-icon tricycle" aria-hidden="true">
+              <img src="tricycle.jpg" alt="" />
+            </span>
+            <span class="ride-info">
+              <strong>Tricycle</strong>
+              <small>Short local trip</small>
+            </span>
+            <span class="ride-price"><strong>₱20</strong><small>3 min</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="recent">
+        <div class="section-heading">
+          <h2>Popular landmarks</h2>
+        </div>
+        <div class="place-list">
+          <button type="button" data-place="Bonifacio High Street">
+            <span class="place-icon">⌂</span>
+            <span><strong>Bonifacio High Street</strong><small>BGC, Taguig City</small></span>
+            <span class="arrow">›</span>
+          </button>
+          <button type="button" data-place="McKinley Hill">
+            <span class="place-icon">●</span>
+            <span><strong>McKinley Hill</strong><small>McKinley Hill, Taguig City</small></span>
+            <span class="arrow">›</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="purpose" aria-label="Way2Go mission and vision">
+        <article class="purpose-card">
+          <span class="purpose-label">Our Mission</span>
+          <h2>Make public transportation easier and more accessible.</h2>
+          <p>
+            Clear route information, travel guidance, and verified fare details help
+            commuters reach their destinations with confidence.
+          </p>
+        </article>
+        <article class="purpose-card">
+          <span class="purpose-label">Our Vision</span>
+          <h2>A trusted guide for smarter, safer commuting.</h2>
+          <p>
+            We aim to create a smarter, safer, and more convenient transportation
+            experience for residents and first-time visitors.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="active" type="button" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3Z" /></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" aria-label="Trips">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 10a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" /></svg>
+        <span>Trips</span>
+      </button>
+      <button type="button" aria-label="Messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4Z" /></svg>
+        <span>Inbox</span>
+      </button>
+      <button type="button" aria-label="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-5 3-8 8-8s8 3 8 8" /></svg>
+        <span>Account</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
